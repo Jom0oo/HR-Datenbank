@@ -37,12 +37,11 @@ model User {
 
 model Log {
   id        String   @id @default(cuid())
-  userId    String
-  action    String
-  details   Json?
   timestamp DateTime @default(now())
-
-  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+  action    String
+  userId    String?
+  details   String?
+  user      User?   @relation(fields: [userId], references: [id], onDelete: Cascade)
 
   @@map("logs")
 }
@@ -64,15 +63,14 @@ model Exam {
 }
 
 model Question {
-  id            String       @id @default(cuid())
-  examId        String
-  type          QuestionType
-  question      String
-  options       Json?        // For multiple choice
-  correctAnswer String
-  points        Int          @default(1)
-
-  exam Exam @relation(fields: [examId], references: [id], onDelete: Cascade)
+  id          String        @id @default(cuid())
+  examId      String
+  question    String
+  type        QuestionType @default(MULTIPLE_CHOICE)
+  options     String        // JSON string for multiple choice
+  correctAnswer String?
+  points      Int      @default(1)
+  exam        Exam     @relation(fields: [examId], references: [id], onDelete: Cascade)
 
   @@map("questions")
 }
@@ -81,14 +79,11 @@ model ExamSubmission {
   id        String   @id @default(cuid())
   userId    String
   examId    String
-  answers   Json     // User's answers
+  answers   String    // User's answers as JSON string
   score     Int?
-  passed    Boolean?
-  graded    Boolean  @default(false)
-  createdAt DateTime @default(now())
-
-  user User @relation(fields: [userId], references: [id])
-  exam Exam @relation(fields: [examId], references: [id])
+  submittedAt DateTime @default(now())
+  user       User     @relation(fields: [userId], references: [id])
+  exam       Exam     @relation(fields: [examId], references: [id])
 
   @@unique([userId, examId])
   @@map("exam_submissions")
