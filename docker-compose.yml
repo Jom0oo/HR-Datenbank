@@ -1,0 +1,35 @@
+version: '3.8'
+
+services:
+  app:
+    build: .
+    ports:
+      - "3000:3000"
+    environment:
+      - NODE_ENV=production
+      - DATABASE_URL=file:./dev.db
+      - JWT_SECRET=hrd-dashboard-secret-key-change-in-production
+      - NEXTAUTH_URL=http://localhost:3000
+      - NEXTAUTH_SECRET=hrd-dashboard-nextauth-secret
+    volumes:
+      - ./prisma:/app/prisma
+    restart: unless-stopped
+
+  # Optional: Für Entwicklung mit hot reload
+  dev:
+    build: .
+    ports:
+      - "3000:3000"
+    environment:
+      - NODE_ENV=development
+      - DATABASE_URL=file:./dev.db
+      - JWT_SECRET=hrd-dashboard-secret-key-change-in-production
+      - NEXTAUTH_URL=http://localhost:3000
+      - NEXTAUTH_SECRET=hrd-dashboard-nextauth-secret
+    volumes:
+      - .:/app
+      - /app/node_modules
+      - ./prisma:/app/prisma
+    command: npm run dev
+    profiles:
+      - dev
