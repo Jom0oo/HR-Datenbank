@@ -31,6 +31,7 @@ export function getStatusColor(status: string): string {
       return 'status-active'
     case 'SUSPENDED':
       return 'status-suspended'
+    case 'INACTIVE':
     case 'TERMINATED':
       return 'status-terminated'
     default:
@@ -44,6 +45,8 @@ export function getStatusText(status: string): string {
       return 'Aktiv'
     case 'SUSPENDED':
       return 'Suspendiert'
+    case 'INACTIVE':
+      return 'Inaktiv'
     case 'TERMINATED':
       return 'Gekündigt'
     default:

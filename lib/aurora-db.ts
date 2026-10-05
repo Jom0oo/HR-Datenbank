@@ -4,12 +4,12 @@ import { Signer } from "@aws-sdk/rds-signer";
 import { ClientBase, Pool } from "pg";
 
 const signer = new Signer({
-  hostname: process.env.PGHOST,
+  hostname: process.env.PGHOST!,
   port: Number(process.env.PGPORT),
-  username: process.env.PGUSER,
+  username: process.env.PGUSER!,
   region: process.env.AWS_REGION,
   credentials: awsCredentialsProvider({
-    roleArn: process.env.AWS_ROLE_ARN,
+    roleArn: process.env.AWS_ROLE_ARN!,
     clientConfig: { region: process.env.AWS_REGION },
   }),
 });

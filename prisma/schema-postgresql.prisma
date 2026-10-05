@@ -59,7 +59,6 @@ model User {
   updatedAt   DateTime @updatedAt
 
   // Relations
-  relations    Log[]
   logs        Log[]
   createdExams Exam[]
   submissions ExamSubmission[]

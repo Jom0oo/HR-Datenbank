@@ -1,11 +1,6 @@
 /** @type {import('next').NextConfig} */
 const nextConfig = {
-  experimental: {
-    appDir: true,
-  },
-  images: {
-    domains: ['localhost'],
-  },
+  output: process.env.BUILD_STANDALONE === 'true' ? 'standalone' : undefined,
 }
 
 module.exports = nextConfig

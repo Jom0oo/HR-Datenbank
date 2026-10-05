@@ -43,9 +43,11 @@ export default function Sidebar({ user }: SidebarProps) {
   const pathname = usePathname()
   const router = useRouter()
 
-  const handleLogout = () => {
+  const handleLogout = async () => {
     localStorage.removeItem('token')
+    await fetch('/api/auth/logout', { method: 'POST' })
     router.push('/login')
+    router.refresh()
   }
 
   const filteredNavigation = navigation.filter(item => 
@@ -87,7 +89,10 @@ export default function Sidebar({ user }: SidebarProps) {
       {/* Navigation */}
       <nav className="flex-1 p-4 space-y-2">
         {filteredNavigation.map((item) => {
-          const isActive = pathname === item.href
+          const isActive =
+            item.href === '/dashboard'
+              ? pathname === item.href
+              : pathname.startsWith(item.href)
           return (
             <Link
               key={item.name}
