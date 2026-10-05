@@ -32,6 +32,7 @@ export default function LoginPage() {
         const data = await response.json()
         localStorage.setItem('token', data.token)
         router.push('/dashboard')
+        router.refresh()
       } else {
         const errorData = await response.json()
         setError(errorData.error || 'Login fehlgeschlagen')

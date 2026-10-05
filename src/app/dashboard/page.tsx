@@ -6,14 +6,14 @@ import { Button } from '@/components/ui/button'
 import { Badge } from '@/components/ui/badge'
 import { 
   Users, 
-  ClipboardList, 
+  ClipboardList,
   TrendingUp, 
   Clock,
   CheckCircle,
   AlertCircle,
   BookOpen,
-  Plus
 } from 'lucide-react'
+import Link from 'next/link'
 import { formatDateTime } from '@/lib/utils'
 
 interface DashboardStats {
@@ -207,22 +207,18 @@ export default function DashboardPage() {
             </CardDescription>
           </CardHeader>
           <CardContent className="space-y-3">
-            <Button className="w-full gold-button justify-start">
-              <Plus className="h-4 w-4 mr-2" />
-              Mitarbeiter hinzufügen
-            </Button>
-            <Button variant="outline" className="w-full border-yellow-500/30 text-yellow-400 hover:bg-yellow-500/10">
-              <ClipboardList className="h-4 w-4 mr-2" />
-              Prüfung erstellen
-            </Button>
-            <Button variant="outline" className="w-full border-yellow-500/30 text-yellow-400 hover:bg-yellow-500/10">
-              <Users className="h-4 w-4 mr-2" />
-              Mitarbeiterliste
-            </Button>
-            <Button variant="outline" className="w-full border-yellow-500/30 text-yellow-400 hover:bg-yellow-500/10">
-              <BookOpen className="h-4 w-4 mr-2" />
-              Prüfungen anzeigen
-            </Button>
+            <Link href="/dashboard/employees" className="block">
+              <Button className="w-full gold-button justify-start">
+                <Users className="h-4 w-4 mr-2" />
+                Mitarbeiterliste
+              </Button>
+            </Link>
+            <Link href="/dashboard/exams" className="block">
+              <Button variant="outline" className="w-full border-yellow-500/30 text-yellow-400 hover:bg-yellow-500/10">
+                <BookOpen className="h-4 w-4 mr-2" />
+                Prüfungen anzeigen
+              </Button>
+            </Link>
           </CardContent>
         </Card>
       </div>

@@ -19,9 +19,9 @@ Eine moderne Webanwendung für die Verwaltung von Personal in fiktiven Polizei-/
 - **Frontend**: Next.js 14, React 18, TypeScript
 - **Styling**: TailwindCSS mit Dark Theme
 - **Backend**: Next.js API Routes
-- **Datenbank**: SQLite mit Prisma ORM (für einfaches Hosting)
+- **Datenbank**: PostgreSQL mit Prisma ORM
 - **Auth**: JWT mit bcrypt
-- **UI Components**: Radix UI + Lucide Icons
+- **UI Components**: Eigene Komponenten + Lucide Icons
 
 ## 🌐 Easy Hosting - Schnellstart
 
@@ -32,15 +32,19 @@ Eine moderne Webanwendung für die Verwaltung von Personal in fiktiven Polizei-/
 
 ### Methode 2: Docker
 ```bash
-docker-compose up app
+docker compose up app
 ```
+Startet PostgreSQL und die App, legt das Schema an und fügt Beispieldaten ein.
 
 ### Methode 3: Lokal
 ```bash
+cp .env.example .env   # DATABASE_URL auf eine PostgreSQL-Datenbank setzen
 npm install
 npm run setup
 npm run dev
 ```
+Lokale PostgreSQL-Datenbank z. B. per `docker compose up -d db` mit
+`DATABASE_URL="postgresql://postgres:postgres@localhost:5432/hrd"`.
 
 ## 📦 Detaillierte Installation
 
@@ -61,7 +65,7 @@ npm run setup
 ```
 Dieser Befehl:
 - Generiert Prisma Client
-- Erstellt SQLite Datenbank
+- Erstellt das Datenbankschema in PostgreSQL
 - Fügt Beispieldaten ein
 
 ### 4. Anwendung starten
@@ -184,26 +188,23 @@ npm run db:seed
 ### 🌟 Vercel (1-Click Deployment)
 1. Repository auf GitHub pushen
 2. [Vercel Import](https://vercel.com/import) - Repository auswählen
-3. **Fertig!** 🎉 Automatisches Deployment mit SQLite
+3. Umgebungsvariablen `DATABASE_URL` (PostgreSQL) und `JWT_SECRET` setzen
+4. **Fertig!** 🎉
 
 ### 🐳 Docker Deployment
 ```bash
-# Produktiv-Deployment
-docker-compose up app
-
-# Entwicklung mit Hot-Reload
-docker-compose --profile dev up dev
+docker compose up app
 ```
 
 ### 📱 Andere Hosting-Plattformen
-Die App funktioniert auf allen Plattformen mit Node.js 18+:
+Die App funktioniert auf allen Plattformen mit Node.js 20+:
 - Netlify
 - Railway
 - Render
 - DigitalOcean App Platform
 - AWS Amplify
 
-**Wichtig**: Keine externe Datenbank benötigt! SQLite wird automatisch erstellt.
+**Wichtig**: Eine PostgreSQL-Datenbank (`DATABASE_URL`) und `JWT_SECRET` werden benötigt.
 
 ## 🤝 Mitwirken
 

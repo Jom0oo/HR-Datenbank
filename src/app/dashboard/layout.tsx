@@ -1,5 +1,5 @@
 import { redirect } from 'next/navigation'
-import { getUserFromToken } from '@/lib/auth'
+import { getCurrentUser } from '@/lib/auth'
 import Sidebar from '@/components/dashboard/sidebar'
 
 export default async function DashboardLayout({
@@ -7,15 +7,8 @@ export default async function DashboardLayout({
 }: {
   children: React.ReactNode
 }) {
-  // Check authentication
-  const token = typeof window !== 'undefined' ? localStorage.getItem('token') : null
-  
-  if (!token) {
-    redirect('/login')
-  }
+  const user = await getCurrentUser()
 
-  const user = await getUserFromToken(token)
-  
   if (!user) {
     redirect('/login')
   }

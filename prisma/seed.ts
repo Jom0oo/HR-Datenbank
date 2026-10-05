@@ -1,4 +1,4 @@
-import { PrismaClient, Role, UserStatus } from '@prisma/client'
+import { PrismaClient, QuestionType, Role, UserStatus } from '@prisma/client'
 import bcrypt from 'bcryptjs'
 
 const prisma = new PrismaClient()
@@ -26,7 +26,7 @@ async function main() {
 
   // Create HRD user
   const hrdPassword = await bcrypt.hash('hrd123', 10)
-  const hrd = await prisma.user.upsert({
+  await prisma.user.upsert({
     where: { email: 'hrd@hrd.de' },
     update: {},
     create: {
@@ -97,39 +97,46 @@ async function main() {
   }
 
   // Create sample exam
-  const exam = await prisma.exam.create({
+  const examTitle = 'Grundlagen der Polizeiarbeit'
+  const existingExam = await prisma.exam.findFirst({ where: { title: examTitle } })
+  if (existingExam) {
+    console.log('Database already seeded.')
+    return
+  }
+
+  await prisma.exam.create({
     data: {
-      title: 'Grundlagen der Polizeiarbeit',
+      title: examTitle,
       description: 'Grundlegende Kenntnisse über Polizeiprozedere und Gesetze',
       createdBy: admin.id,
       questions: {
         create: [
           {
-            type: 'MULTIPLE_CHOICE',
+            type: QuestionType.MULTIPLE_CHOICE,
             question: 'Was ist die oberste Priorität bei einem Polizeieinsatz?',
-            options: JSON.stringify([
+            options: [
               'Eigene Sicherheit',
               'Sicherheit der Bürger',
               'Schutz von Eigentum',
               'Schnelle Verhaftung'
-            ]),
+            ],
             correctAnswer: 'Eigene Sicherheit',
             points: 1,
           },
           {
-            type: 'MULTIPLE_CHOICE',
+            type: QuestionType.MULTIPLE_CHOICE,
             question: 'Welches Gesetz regelt die Aufgaben der Polizei?',
-            options: JSON.stringify([
+            options: [
               'StGB',
               'BGB',
               'PolG',
               'StPO'
-            ]),
+            ],
             correctAnswer: 'PolG',
             points: 1,
           },
           {
-            type: 'TEXT',
+            type: QuestionType.TEXT,
             question: 'Beschreiben Sie kurz das Prinzip der Verhältnismäßigkeit.',
             correctAnswer: 'Die Maßnahme muss geeignet, erforderlich und angemessen sein.',
             points: 2,
